@@ -11,6 +11,13 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<!-- traditional backdrop: Banarasi silk, slowly turning alpana, tuberose sprays -->
+<div class="backdrop" aria-hidden="true">
+  <div class="silk"></div>
+  <img class="mandala" src="assets/motifs/alpana.webp" alt="">
+  <img class="tuberose l" src="assets/bg/tuberose.webp" alt="">
+  <img class="tuberose r" src="assets/bg/tuberose.webp" alt="">
+</div>
 <!-- ============ STAGE 1–2: the closed card, butterflies, doors ============ -->
 <section id="cardStage" aria-label="Wedding card">
   <div class="card" id="card">
@@ -115,34 +122,15 @@
         <a class="btn" href="https://maps.app.goo.gl/Y2X9JSdwN66Xiyrr9" target="_blank" rel="noopener">Open in Maps · ম্যাপ</a>
       </article>
 
-      <article class="slide" data-key="travel">
-        <h2 class="bn-head">যাতায়াত</h2>
-        <p class="caps">Travel details</p>
-        <div class="orn"></div>
-        <p class="en strong">By train · ট্রেনে</p>
-        <p class="en">[Train name &amp; number — to be added]</p>
-        <p class="en soft">Nearest station: Balurghat</p>
-        <p class="en strong">By road · সড়কপথে</p>
-        <p class="en">[Bus / car route — to be added]</p>
-        <p class="en strong">Contact · যোগাযোগ</p>
-        <p class="en">[Name &amp; phone number — to be added]</p>
-      </article>
-
-      <article class="slide" data-key="thanks">
-        <img class="motif bounce" src="assets/motifs/chibi.webp" alt="" style="width:30%">
-        <h2 class="script big">Thank you</h2>
-        <p class="bn-head mid">ধন্যবাদ</p>
-        <div class="orn"></div>
-        <p class="en it lg">Your gracious presence is our blessing</p>
-        <p class="bn">আপনার উপস্থিতি একান্ত কাম্য</p>
-        <p class="caps">With love · The Roy &amp; Ghosh families</p>
-        <button class="btn ghost" id="replay" type="button">↺ Watch again</button>
-      </article>
-
     </div>
   </div>
-  <nav class="dots" id="dots" aria-label="Sections"></nav>
 </section>
+
+<!-- ============ STAGE 4: card closed again — travel, stay, contacts, thanks ============ -->
+<section id="after" aria-live="polite">
+  <div class="panels" id="panels"></div>
+</section>
+<nav class="dots" id="dots" aria-label="Sections"></nav>
 
 <canvas id="fx" aria-hidden="true"></canvas>
 
@@ -150,8 +138,10 @@
   <span class="chev">︿</span><span class="hint-bn">উপরে সোয়াইপ করুন</span><span class="hint-en">Swipe up to open</span>
 </button>
 <button id="sound" class="sound" type="button" aria-label="Music on/off">♪</button>
-<audio id="song" src="assets/music/song.mp3" loop preload="none"></audio>
+<audio id="song" loop preload="none"></audio>
+<div id="yt" aria-hidden="true" style="position:fixed;width:1px;height:1px;left:-10px;top:-10px;opacity:0;pointer-events:none"></div>
 
+<script src="data.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
