@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>Sanu & Mayuri — Tri-fold Invitation</title>
+<!--
+  Roll-fold (letter) tri-fold, A4 landscape trim 297 × 210 mm, 3 mm bleed.
+  Sheet = 303 × 216 mm. Trim box starts at (3, 3).
+
+  OUTSIDE (page 1), left → right:  flap 97 | back 100 | front 100
+  INSIDE  (page 2), left → right:  left 100 | centre 100 | right 97
+  The 97 mm panel is the fold-in flap (backs onto itself across the sheet),
+  2–3 mm narrower so it tucks in without buckling.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Great+Vibes&family=Noto+Serif+Bengali:wght@400;500;600;700&display=block" rel="stylesheet">
+<style>
+  @font-face { font-family: "Charukola"; src: url("fonts/Charukola-Bold.ttf"); font-weight: 700; }
+  @font-face { font-family: "Charukola"; src: url("fonts/Charukola.ttf"); font-weight: 400; }
+
+  :root {
+    --ivory: #FFF8EA;
+    --parchment: #F4E8D4;
+    --maroon: #801F2D;
+    --terracotta: #B85C45;
+    --gold: #C5A46D;
+    --blush: #EBD0C9;
+    --ink: #3d2a24;
+  }
+  @page { size: 303mm 216mm; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #8a8178; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  .sheet {
+    position: relative; width: 303mm; height: 216mm; overflow: hidden;
+    background: var(--ivory) url("assets/paper.jpg") center / cover;
+    background-blend-mode: multiply;
+    page-break-after: always; break-after: page;
+  }
+  .sheet::before { /* lift the paper toward ivory so the texture stays subtle */
+    content: ""; position: absolute; inset: 0; background: var(--ivory); opacity: .55;
+  }
+  @media screen { .sheet { margin: 10mm auto; box-shadow: 0 2mm 8mm rgba(0,0,0,.35); } }
+
+  /* ---------- panels ---------- */
+  .panel { position: absolute; top: 3mm; height: 210mm; }
+  .frame {
+    position: absolute; inset: 5mm; border: .5mm solid var(--gold);
+  }
+  .frame::after {
+    content: ""; position: absolute; inset: 1.1mm; border: .18mm solid var(--maroon); opacity: .75;
+  }
+  .corner { position: absolute; width: 9mm; height: 9mm; z-index: 2; }
+  .corner.tl { top: 3.2mm; left: 3.2mm; }
+  .corner.tr { top: 3.2mm; right: 3.2mm; transform: scaleX(-1); }
+  .corner.bl { bottom: 3.2mm; left: 3.2mm; transform: scaleY(-1); }
+  .corner.br { bottom: 3.2mm; right: 3.2mm; transform: scale(-1); }
+  .band {
+    position: absolute; left: 7.4mm; right: 7.4mm; height: 5.4mm;
+    background: url("assets/border.png") center / auto 100% repeat-x; opacity: .92;
+  }
+  .band.top { top: 7.4mm; } .band.bottom { bottom: 7.4mm; }
+
+  .content {
+    position: absolute; left: 10mm; right: 10mm; top: 15.5mm; bottom: 15.5mm;
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    color: var(--ink);
+  }
+
+  /* ---------- type ---------- */
+  .bn { font-family: "Noto Serif Bengali", serif; }
+  .bn-display { font-family: "Charukola", "Noto Serif Bengali", serif; font-weight: 700; color: var(--maroon); line-height: 1.15; }
+  .cinzel { font-family: "Cinzel", serif; letter-spacing: .22em; text-transform: uppercase; }
+  .corm { font-family: "Cormorant Garamond", serif; }
+  .script { font-family: "Great Vibes", cursive; color: var(--maroon); font-weight: 400; line-height: 1; }
+  .gold { color: #a8854a; } /* slightly deeper than the ornament gold so small text stays readable */
+  .terracotta { color: var(--terracotta); }
+  .maroon { color: var(--maroon); }
+  .ph { background: rgba(197,164,109,.18); border-bottom: .2mm dashed var(--gold); padding: 0 .6mm; } /* editable placeholder */
+
+  .divider { display: block; margin: 0 auto; }
+  .art { display: block; mix-blend-mode: multiply; }
+
+  /* ================= OUTSIDE ================= */
+  /* Flap — Save the date */
+  .o-flap  { left: 3mm;   width: 97mm; }
+  .o-back  { left: 100mm; width: 100mm; }
+  .o-front { left: 200mm; width: 100mm; }
+
+  .std-title { font-size: 10pt; letter-spacing: .38em; color: var(--maroon); margin-top: 5mm; }
+  .std-month { font-family: "Cormorant Garamond", serif; font-style: italic; font-weight: 600; font-size: 20pt; color: var(--maroon); margin-top: 3.5mm; }
+  .cal { margin-top: 3.5mm; border-collapse: collapse; }
+  .cal th { font-family: "Cinzel", serif; font-size: 6.4pt; font-weight: 600; letter-spacing: .08em; color: #a8854a; width: 10mm; height: 7mm; }
+  .cal td { font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: 12pt; color: var(--ink); height: 9mm; position: relative; }
+  .cal td.sun { color: var(--terracotta); }
+  .cal td .heart { position: absolute; left: 50%; top: 50%; width: 9.2mm; height: 8.6mm; transform: translate(-50%, -52%); }
+  .cal td.hl { color: var(--maroon); font-weight: 700; }
+  .cal td .ring { position: absolute; left: 50%; top: 50%; width: 7mm; height: 7mm; transform: translate(-50%, -50%); border: .3mm solid var(--gold); border-radius: 50%; }
+  .std-date { font-size: 11pt; letter-spacing: .26em; color: var(--maroon); margin-top: 4.5mm; }
+  .legend { font-size: 8.4pt; margin-top: 3.2mm; line-height: 1.8; color: var(--ink); }
+  .legend .k { display: inline-block; width: 4mm; text-align: center; color: var(--maroon); }
+
+  /* Back cover */
+  .o-back .content { justify-content: center; }
+  .back-emblem { width: 50mm; mix-blend-mode: multiply; opacity: .95; }
+  .monogram { font-size: 27pt; margin-top: 9mm; }
+  .monogram .amp { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 15pt; color: #a8854a; margin: 0 1.2mm; }
+  .back-line { font-size: 10.5pt; color: var(--maroon); margin-top: 5.5mm; font-weight: 500; }
+  .back-date { font-size: 8pt; color: #a8854a; margin-top: 3mm; letter-spacing: .3em; }
+
+  /* Front cover */
+  .blessing { font-size: 8pt; color: var(--maroon); font-weight: 500; letter-spacing: .02em; margin-top: 3mm; }
+  .arch-wrap { position: relative; width: 70mm; height: 90mm; margin-top: 4mm; }
+  .arch-wrap svg.arch { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .arch-wrap .bride { position: absolute; height: 66mm; left: 13.5mm; bottom: 6.5mm; }
+  .arch-wrap .groom { position: absolute; height: 66mm; right: 11.5mm; bottom: 6.5mm; }
+  .front-title { font-size: 20pt; color: var(--terracotta); margin-top: 4.5mm; }
+  .names { margin-top: 5mm; }
+  .names .n { font-size: 30pt; }
+  .names .amp { font-family: "Cormorant Garamond", serif; font-style: italic; font-weight: 500; font-size: 15pt; color: #a8854a; display: block; margin: .3mm 0 .6mm; }
+  .f-date { font-size: 7.8pt; letter-spacing: .28em; color: var(--maroon); margin-top: 3.6mm; }
+  .f-venue { font-size: 11pt; font-style: italic; font-weight: 500; margin-top: 1.6mm; color: var(--ink); }
+
+  /* ================= INSIDE ================= */
+  .i-left   { left: 3mm;   width: 100mm; }
+  .i-centre { left: 103mm; width: 100mm; }
+  .i-right  { left: 203mm; width: 97mm; }
+
+  .h-bn { font-size: 17pt; }
+  .h-sub { font-size: 6.6pt; margin-top: 1.2mm; color: #a8854a; letter-spacing: .32em; }
+
+  /* Letter */
+  .letter { margin-top: 6mm; font-size: 9.6pt; line-height: 2.05; text-align: justify; text-align-last: center; padding: 0 1mm; color: var(--ink); }
+  .letter p + p { margin-top: 3.4mm; }
+  .letter .salut { text-align: left; text-align-last: left; color: var(--maroon); font-weight: 600; }
+  .letter .note { text-align: center; font-size: 8.6pt; color: var(--terracotta); margin-top: 4.5mm !important; }
+  .hosts { margin-top: 4mm; font-size: 9.6pt; line-height: 1.85; color: var(--ink); }
+  .hosts .lbl { color: var(--maroon); font-weight: 600; }
+
+  /* Centre */
+  .toran { width: 74mm; margin-top: -1mm; }
+  .c-title { font-size: 24pt; margin-top: 1mm; }
+  .couple { width: 66mm; margin-top: 2.5mm; }
+  .intro-h { font-size: 15pt; margin-top: 2.6mm; }
+  .cols { display: grid; grid-template-columns: 1fr 8mm 1fr; width: 100%; margin-top: 3mm; }
+  .col { display: flex; flex-direction: column; align-items: center; }
+  .col img { height: 13mm; mix-blend-mode: multiply; }
+  .col .ch { font-size: 10pt; font-weight: 700; color: var(--maroon); margin-top: 2mm; }
+  .col .nm { font-size: 9.6pt; font-weight: 600; color: var(--ink); margin-top: 1.6mm; }
+  .col .ln { font-size: 8.2pt; line-height: 1.8; color: var(--ink); margin-top: .8mm; }
+  .vdiv { width: 9mm; height: 100%; }
+
+  /* Right — schedule & venue */
+  .ev { width: 100%; margin-top: 4.6mm; }
+  .ev .tag { font-size: 6.8pt; letter-spacing: .3em; color: #a8854a; }
+  .ev .name { font-size: 15pt; margin-top: .6mm; }
+  .ev .row { font-size: 8.9pt; line-height: 1.8; color: var(--ink); }
+  .ev .row.strong { font-weight: 600; color: var(--maroon); }
+  .ev .place { font-size: 8.4pt; line-height: 1.7; margin-top: 1mm; color: var(--ink); }
+  .ev .place b { color: var(--maroon); font-weight: 600; }
+  .qrs { display: flex; justify-content: center; gap: 10mm; margin-top: 3.4mm; }
+  .qr { display: flex; flex-direction: column; align-items: center; }
+  .qr img { width: 18mm; height: 18mm; padding: 1.4mm; border: .25mm solid var(--gold); background: rgba(255,248,234,.7); }
+  .qr span { font-size: 7.4pt; margin-top: 1.2mm; color: var(--maroon); font-weight: 500; }
+  .contact { font-size: 8.4pt; margin-top: 3.4mm; line-height: 1.7; }
+
+  /* fold / trim guides live in the bleed only (trimmed off) */
+  .mark { position: absolute; background: #6b6b6b; }
+  .mark.v { width: .15mm; height: 2.4mm; }
+</style>
+</head>
+<body>
+
+<!-- Re-usable SVG symbols -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <!-- corner: gold quarter-lotus with maroon bud -->
+    <symbol id="corner" viewBox="0 0 90 90">
+      <path d="M4 4 H50 M4 4 V50" stroke="#C5A46D" stroke-width="2.2" fill="none"/>
+      <path d="M4 4 C30 6 40 18 42 42 C18 40 6 30 4 4 Z" fill="#C5A46D" opacity=".9"/>
+      <path d="M10 10 C24 12 31 19 33 33 C19 31 12 24 10 10 Z" fill="#FFF8EA"/>
+      <circle cx="21" cy="21" r="4.2" fill="#801F2D"/>
+      <path d="M50 4 c6 0 9 3 9 7 M4 50 c0 6 3 9 7 9" stroke="#C5A46D" stroke-width="1.6" fill="none"/>
+      <circle cx="62" cy="6" r="2.2" fill="#B85C45"/><circle cx="6" cy="62" r="2.2" fill="#B85C45"/>
+    </symbol>
+    <!-- divider: line · diamond · lotus · diamond · line -->
+    <symbol id="divider" viewBox="0 0 240 16">
+      <path d="M0 8 H88 M152 8 H240" stroke="#C5A46D" stroke-width="1"/>
+      <path d="M92 8 l5 -4 l5 4 l-5 4 Z M138 8 l5 -4 l5 4 l-5 4 Z" fill="#B85C45"/>
+      <path d="M120 1 C126 5 127 10 120 15 C113 10 114 5 120 1 Z" fill="#801F2D"/>
+      <path d="M120 8 C110 2 106 6 106 9 C111 11 116 10 120 8 Z M120 8 C130 2 134 6 134 9 C129 11 124 10 120 8 Z" fill="#C5A46D"/>
+      <circle cx="84" cy="8" r="1.6" fill="#C5A46D"/><circle cx="156" cy="8" r="1.6" fill="#C5A46D"/>
+    </symbol>
+    <!-- vertical ornamental divider -->
+    <symbol id="vdiv" viewBox="0 0 20 200" preserveAspectRatio="none">
+      <path d="M10 6 V86 M10 114 V194" stroke="#C5A46D" stroke-width="1"/>
+      <path d="M10 90 l4 6 l-4 6 l-4 -6 Z" fill="#801F2D"/>
+      <circle cx="10" cy="3" r="2" fill="#B85C45"/><circle cx="10" cy="197" r="2" fill="#B85C45"/>
+      <circle cx="10" cy="108" r="1.6" fill="#C5A46D"/>
+    </symbol>
+    <!-- heart for the calendar -->
+    <symbol id="heart" viewBox="0 0 40 37">
+      <path d="M20 35 C8 26 2 19 2 11.5 C2 5.8 6.4 2 11.5 2 C15.3 2 18.4 4.3 20 7.6 C21.6 4.3 24.7 2 28.5 2 C33.6 2 38 5.8 38 11.5 C38 19 32 26 20 35 Z"
+            fill="none" stroke="#801F2D" stroke-width="1.8"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ===================================================== -->
+<!--  PAGE 1 — OUTSIDE SPREAD  (flap | back | front)        -->
+<!-- ===================================================== -->
+<section class="sheet" id="outside">
+
+  <!-- FLAP — Save the date (first panel seen when the cover is opened) -->
+  <div class="panel o-flap">
+    <div class="frame"></div>
+    <svg class="corner tl"><use href="#corner"/></svg><svg class="corner tr"><use href="#corner"/></svg>
+    <svg class="corner bl"><use href="#corner"/></svg><svg class="corner br"><use href="#corner"/></svg>
+    <div class="band top"></div><div class="band bottom"></div>
+    <div class="content">
+      <div class="cinzel std-title">Save the Date</div>
+      <svg class="divider" style="width:46mm;height:3mm;margin-top:2.2mm"><use href="#divider"/></svg>
+      <div class="std-month">February 2027</div>
+      <!-- Verified with Python calendar: 1 Feb 2027 = Monday; 11 = Thursday; 14 = Sunday -->
+      <table class="cal">
+        <tr><th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th></tr>
+        <tr><td></td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+        <tr><td class="sun">7</td><td>8</td><td>9</td><td>10</td>
+            <td class="hl"><svg class="heart"><use href="#heart"/></svg>11</td><td>12</td><td>13</td></tr>
+        <tr><td class="sun hl"><span class="ring"></span>14</td><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td></tr>
+        <tr><td class="sun">21</td><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td><td>27</td></tr>
+        <tr><td class="sun">28</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      </table>
+      <div class="cinzel std-date">11 February 2027</div>
+      <div class="bn legend">
+        <span class="k">♥</span> ১১ ফেব্রুয়ারি — শুভ বিবাহ<br>
+        <span class="k">◯</span> ১৪ ফেব্রুয়ারি — বৌভাত
+      </div>
+      <img class="art" src="assets/chibi.png" alt="" style="height:50mm;margin-top:auto;margin-bottom:1mm">
+    </div>
+  </div>
+
+  <!-- BACK COVER -->
+  <div class="panel o-back">
+    <div class="frame"></div>
+    <svg class="corner tl"><use href="#corner"/></svg><svg class="corner tr"><use href="#corner"/></svg>
+    <svg class="corner bl"><use href="#corner"/></svg><svg class="corner br"><use href="#corner"/></svg>
+    <div class="band top"></div><div class="band bottom"></div>
+    <div class="content">
+      <img class="back-emblem" src="assets/shankha.png" alt="">
+      <div class="monogram"><span class="script">Sanu</span><span class="amp">&</span><span class="script">Mayuri</span></div>
+      <svg class="divider" style="width:42mm;height:3mm;margin-top:4mm"><use href="#divider"/></svg>
+      <div class="bn back-line">আপনার উপস্থিতি একান্ত কাম্য</div>
+      <div class="cinzel back-date">11 · 02 · 2027</div>
+    </div>
+  </div>
+
+  <!-- FRONT COVER -->
+  <div class="panel o-front">
+    <div class="frame"></div>
+    <svg class="corner tl"><use href="#corner"/></svg><svg class="corner tr"><use href="#corner"/></svg>
+    <svg class="corner bl"><use href="#corner"/></svg><svg class="corner br"><use href="#corner"/></svg>
+    <div class="band top"></div><div class="band bottom"></div>
+    <div class="content">
+      <div class="bn blessing">॥ শ্রীশ্রী প্রজাপতয়ে নমঃ ॥</div>
+      <div class="arch-wrap">
+        <!-- Bengali temple arch (cusped), gold double line on soft blush -->
+        <svg class="arch" viewBox="0 0 700 900">
+          <defs>
+            <clipPath id="archclip"><path id="archpath" d="M60 880 V330 C60 300 80 290 96 270 C110 200 150 160 200 150 C215 100 260 70 300 64 C318 30 340 14 350 4 C360 14 382 30 400 64 C440 70 485 100 500 150 C550 160 590 200 604 270 C620 290 640 300 640 330 V880 Z"/></clipPath>
+            <radialGradient id="glow" cx="50%" cy="58%" r="60%">
+              <stop offset="0" stop-color="#EBD0C9" stop-opacity=".75"/>
+              <stop offset="1" stop-color="#EBD0C9" stop-opacity=".25"/>
+            </radialGradient>
+          </defs>
+          <use href="#archpath" fill="url(#glow)"/>
+          <!-- faint alpana watermark inside the arch -->
+          <image href="assets/alpana.png" x="140" y="250" width="420" height="420" opacity=".13" clip-path="url(#archclip)"/>
+          <use href="#archpath" fill="none" stroke="#C5A46D" stroke-width="7"/>
+          <path d="M84 880 V340 C84 314 102 306 116 288 C130 222 166 186 214 176 C230 128 270 100 310 92 C326 62 342 46 350 38 C358 46 374 62 390 92 C430 100 470 128 486 176 C534 186 570 222 584 288 C598 306 616 314 616 340 V880"
+                fill="none" stroke="#801F2D" stroke-width="2.2" opacity=".75"/>
+          <!-- finial -->
+          <circle cx="350" cy="4" r="9" fill="#801F2D"/>
+          <!-- pillars' capitals -->
+          <path d="M40 330 h60 M600 330 h60" stroke="#C5A46D" stroke-width="6"/>
+          <!-- floor line with lotus -->
+          <path d="M40 880 H660" stroke="#C5A46D" stroke-width="6"/>
+          <path d="M350 846 C366 858 368 870 350 884 C332 870 334 858 350 846 Z" fill="#B85C45"/>
+          <path d="M350 872 C322 850 306 862 306 872 C320 880 336 878 350 872 Z M350 872 C378 850 394 862 394 872 C380 880 364 878 350 872 Z" fill="#C5A46D"/>
+        </svg>
+        <img class="art bride" src="assets/bride.png" alt="Bengali bride in red Banarasi saree and white shola mukut">
+        <img class="art groom" src="assets/groom.png" alt="Bengali groom in dhoti-panjabi and white topor">
+      </div>
+      <div class="bn-display front-title">শুভ বিবাহ</div>
+      <div class="names">
+        <div class="script n">Sanu Roy</div>
+        <span class="amp">&amp;</span>
+        <div class="script n">Mayuri Ghosh</div>
+      </div>
+      <svg class="divider" style="width:44mm;height:3mm;margin-top:3.4mm"><use href="#divider"/></svg>
+      <div class="cinzel f-date">Thursday · 11 February 2027</div>
+      <div class="corm f-venue">Asha Banquet and Hotels, Balurghat</div>
+    </div>
+  </div>
+
+  <!-- fold marks in the bleed (top & bottom) at x = 100 and 200 mm from sheet edge -->
+  <div class="mark v" style="left:100mm;top:0"></div><div class="mark v" style="left:100mm;bottom:0"></div>
+  <div class="mark v" style="left:200mm;top:0"></div><div class="mark v" style="left:200mm;bottom:0"></div>
+</section>
+
+<!-- ===================================================== -->
+<!--  PAGE 2 — INSIDE SPREAD  (left | centre | right)       -->
+<!-- ===================================================== -->
+<section class="sheet" id="inside">
+
+  <!-- LEFT — invitation letter -->
+  <div class="panel i-left">
+    <div class="frame"></div>
+    <svg class="corner tl"><use href="#corner"/></svg><svg class="corner tr"><use href="#corner"/></svg>
+    <svg class="corner bl"><use href="#corner"/></svg><svg class="corner br"><use href="#corner"/></svg>
+    <div class="band top"></div><div class="band bottom"></div>
+    <div class="content">
+      <img class="art" src="assets/alpana.png" alt="" style="width:18mm;margin-top:4mm">
+      <div class="bn-display h-bn" style="margin-top:3mm;font-size:19pt">নিমন্ত্রণ</div>
+      <svg class="divider" style="width:40mm;height:3mm;margin-top:1.8mm"><use href="#divider"/></svg>
+      <div class="bn letter">
+        <p class="salut">সবিনয় নিবেদন,</p>
+        <p>শ্রীশ্রী প্রজাপতি ঋষির আশীর্বাদে আগামী <span class="ph">[বাংলা তারিখ]</span> (ইং ১১ ফেব্রুয়ারি ২০২৭) বৃহস্পতিবার আমাদের একমাত্র পুত্র শ্রীমান সানু-র সহিত বালুরঘাট নিবাসী শ্রী দীপু ঘোষ ও শ্রীমতী পলী ঘোষ মহাশয়ের জ্যেষ্ঠা কন্যা কল্যাণীয়া ময়ূরী-র শুভ বিবাহ সুসম্পন্ন হইবে।</p>
+        <p>এতদুপলক্ষে <span class="ph">[বাংলা তারিখ]</span> (ইং ১৪ ফেব্রুয়ারি) রবিবার বধূবরণ ও প্রীতিভোজ অনুষ্ঠানে আপনি সপরিবারে উপস্থিত থাকিয়া নবদম্পতিকে আশীর্বাদ করিলে আমরা বাধিত হইব।</p>
+        <p class="note">পত্রদ্বারা নিমন্ত্রণের ত্রুটি মার্জনীয়।</p>
+      </div>
+      <svg class="divider" style="width:30mm;height:2.5mm;margin-top:auto"><use href="#divider"/></svg>
+      <div class="bn hosts">
+        <div class="lbl">বিনীত —</div>
+        <div>শ্রী মন্তোষ রায়</div>
+        <div>শ্রীমতী প্রভাতী রায়</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CENTRE — শুভ বিবাহ + পরিচিতি -->
+  <div class="panel i-centre">
+    <div class="frame"></div>
+    <svg class="corner tl"><use href="#corner"/></svg><svg class="corner tr"><use href="#corner"/></svg>
+    <svg class="corner bl"><use href="#corner"/></svg><svg class="corner br"><use href="#corner"/></svg>
+    <div class="band top"></div><div class="band bottom"></div>
+    <div class="content">
+      <img class="art toran" src="assets/toran.png" alt="">
+      <div class="bn-display c-title">শুভ বিবাহ</div>
+      <img class="art couple" src="assets/couple.png" alt="Bengali bride and groom seated under the mandap, tied with the gatchhora">
+      <svg class="divider" style="width:46mm;height:3mm;margin-top:2.6mm"><use href="#divider"/></svg>
+      <div class="bn-display intro-h">পরিচিতি</div>
+      <div class="cols bn">
+        <div class="col">
+          <img src="assets/topor.png" alt="">
+          <div class="ch">বরের পরিচিতি</div>
+          <div class="nm">শ্রীমান সানু রায়</div>
+          <div class="ln">পিতা: শ্রী মন্তোষ রায়<br>মাতা: শ্রীমতী প্রভাতী রায়<br>খাদিমপুর বটতলা, বালুরঘাট</div>
+        </div>
+        <svg class="vdiv"><use href="#vdiv"/></svg>
+        <div class="col">
+          <img src="assets/mukut.png" alt="">
+          <div class="ch">কনের পরিচিতি</div>
+          <div class="nm">কল্যাণীয়া ময়ূরী ঘোষ</div>
+          <div class="ln">পিতা: শ্রী দীপু ঘোষ<br>মাতা: শ্রীমতী পলী ঘোষ<br>ঊষা ঘোষ রোড, খাদিমপুর, বালুরঘাট</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT (fold-in flap, inside) — অনুষ্ঠান সূচি + স্থান ও যোগাযোগ -->
+  <div class="panel i-right">
+    <div class="frame"></div>
+    <svg class="corner tl"><use href="#corner"/></svg><svg class="corner tr"><use href="#corner"/></svg>
+    <svg class="corner bl"><use href="#corner"/></svg><svg class="corner br"><use href="#corner"/></svg>
+    <div class="band top"></div><div class="band bottom"></div>
+    <div class="content bn">
+      <div class="bn-display h-bn" style="margin-top:4mm;font-size:19pt">অনুষ্ঠান সূচি</div>
+      <svg class="divider" style="width:40mm;height:3mm;margin-top:1.8mm"><use href="#divider"/></svg>
+
+      <div class="ev">
+        <div class="cinzel tag">Wedding</div>
+        <div class="bn-display name">বিবাহ অনুষ্ঠান</div>
+        <div class="row strong">১১ ফেব্রুয়ারি ২০২৭, বৃহস্পতিবার</div>
+        <div class="row"><span class="ph">[বাংলা তারিখ]</span> · শুভ লগ্ন: <span class="ph">[সময়]</span></div>
+        <div class="place"><b>স্থান:</b> আশা ব্যাঙ্কোয়েট অ্যান্ড হোটেলস<br>দীপালি নগর, খাদিমপুর, বালুরঘাট</div>
+      </div>
+
+      <svg class="divider" style="width:30mm;height:2.5mm;margin-top:3.4mm"><use href="#divider"/></svg>
+
+      <div class="ev">
+        <div class="cinzel tag">Reception</div>
+        <div class="bn-display name">বৌভাত</div>
+        <div class="row" style="color:var(--terracotta);font-weight:500">বধূবরণ ও প্রীতিভোজ</div>
+        <div class="row strong">১৪ ফেব্রুয়ারি ২০২৭, রবিবার</div>
+        <div class="row"><span class="ph">[বাংলা তারিখ]</span> · সন্ধ্যা ৭:৩০ থেকে রাত ১০:৩০</div>
+        <div class="place"><b>স্থান:</b> সিদ্ধিবিনায়ক ভবন সেরিমোনিয়াল হল<br>ক্ষুদিরাম মোড়ের নিকট, খাদিমপুর<br>বালুরঘাট, দক্ষিণ দিনাজপুর</div>
+      </div>
+
+      <svg class="divider" style="width:30mm;height:2.5mm;margin-top:3.4mm"><use href="#divider"/></svg>
+      <div class="bn-display" style="font-size:14pt;margin-top:3mm">স্থান ও যোগাযোগ</div>
+      <div class="qrs">
+        <div class="qr"><img src="assets/qr-wedding.svg" alt="Map: Asha Banquet"><span>বিবাহ স্থান</span></div>
+        <div class="qr"><img src="assets/qr-reception.svg" alt="Map: Siddhivinayak Bhaban"><span>বৌভাত স্থান</span></div>
+      </div>
+      <div class="contact">যোগাযোগ: <span class="ph">[নাম ও ফোন নম্বর]</span></div>
+    </div>
+  </div>
+
+  <!-- fold marks at x = 103 and 203 mm -->
+  <div class="mark v" style="left:103mm;top:0"></div><div class="mark v" style="left:103mm;bottom:0"></div>
+  <div class="mark v" style="left:203mm;top:0"></div><div class="mark v" style="left:203mm;bottom:0"></div>
+</section>
+
+</body>
+</html>

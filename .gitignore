@@ -1,0 +1,5 @@
+node_modules
+out
+.venv-cv
+.DS_Store
+trifold-redesign/assets/raw
