@@ -67,7 +67,15 @@ Blessing line: **আপনার উপস্থিতি একান্ত ক
 ## 3. Printed card — design requirements
 
 **Main card (Canva, edit in place):** https://www.canva.com/design/DAHcCELC1Lc/edit
+**Canva project folder:** https://www.canva.com/folder/FAHc14ypL8g ("Sanu & Mayuri Wedding")
 Gate-fold, A4 landscape (1123 × 794 px), 2 pages, folds at ≈ 282 px and 842 px.
+
+Latest saved version (5 Dec 2026): [`canva-card/page1-cover-and-flaps.png`](canva-card/page1-cover-and-flaps.png) · [`canva-card/page2-calendar.png`](canva-card/page2-calendar.png) · [`canva-card/Sanu-Mayuri-Wedding-Card.pdf`](canva-card/Sanu-Mayuri-Wedding-Card.pdf)
+
+### Manual edits still to do in Canva
+1. **Fonts** — click each new text box and set: Bengali text → *Noto Serif Bengali* (headings bold); English body → *Cormorant Garamond*. (The script names already use the original card font.)
+2. **Placeholders** — replace `[সময়]` (লগ্ন time), `[বাংলা তারিখ]` (Bengali dates) and `[তারিখ ও সময়]` (বাসি বিবাহ) on the right flap.
+3. **Print** — Share → Download → *PDF Print*, tick "Crop marks and bleed".
 
 - **Theme:** Royal Bengali heritage — traditional, premium, not modern-Western, not overcrowded.
 - **Palette:** ivory `#FFF8EA` · parchment `#F4E8D4` · sindoor maroon `#8E2635` · dusty rose `#D9A6A5` · antique gold `#C6A15B` · terracotta `#B7654D`. Less pink.
