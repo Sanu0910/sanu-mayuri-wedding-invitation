@@ -3,3 +3,7 @@ out
 .venv-cv
 .DS_Store
 trifold-redesign/assets/raw
+
+# rejected first redesign and test renders (not needed)
+trifold-redesign/output/vectorcraft/
+trifold-redesign/output/vectorcraft-test/

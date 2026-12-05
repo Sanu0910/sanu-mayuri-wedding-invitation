@@ -17,11 +17,11 @@ Improve this existing Bengali Hindu wedding invitation. Keep the same layout, pa
 3. **Sanu Roy** & **Mayuri Ghosh** (keep exact spelling)
 4. Thursday, 11 February 2027
 5. Asha Banquet and Hotels, Balurghat
-6. Small invitation message: "শ্রীশ্রী প্রজাপতির আশীর্বাদে আমাদের একমাত্র পুত্র শ্রীমান সানু-র সঙ্গে শ্রী দীপু ঘোষ ও শ্রীমতী পলী ঘোষ-এর জ্যেষ্ঠা কন্যা কল্যাণীয়া ময়ূরী-র শুভ বিবাহে আপনার সপরিবার উপস্থিতি ও আশীর্বাদ একান্ত কাম্য। — শ্রী মন্তোষ রায় ও শ্রীমতী প্রভাতী রায়" followed by: "Together with their families, Mr. Mantosh Roy & Mrs. Provati Roy request the pleasure of your presence and blessings at the wedding of their son."
+6. Small invitation message: "শ্রীশ্রী প্রজাপতির আশীর্বাদে আমাদের একমাত্র পুত্র শ্রীমান সানু-র সঙ্গে শ্রী দীপু ঘোষ ও শ্রীমতী পলি ঘোষ-এর জ্যেষ্ঠা কন্যা কল্যাণীয়া ময়ূরী-র শুভ বিবাহে আপনার সপরিবার উপস্থিতি ও আশীর্বাদ একান্ত কাম্য। — শ্রী মন্তোষ রায় ও শ্রীমতী প্রভাতী রায়" followed by: "Together with their families, Mr. Mantosh Roy & Mrs. Provati Roy request the pleasure of your presence and blessings at the wedding of their son."
 
 **Page 1 – left flap (solid ivory panel, thin gold border):** heading **পরিচিতি / Introduction**
 - **বরের পরিচিতি · Groom:** শ্রীমান সানু রায় (Sanu Roy) · পিতা: শ্রী মন্তোষ রায় · মাতা: শ্রীমতী প্রভাতী রায় (Mr. Mantosh Roy & Mrs. Provati Roy) · খাদিমপুর বটতলা, বালুরঘাট (Khadimpur Battala, Balurghat)
-- **কনের পরিচিতি · Bride:** কল্যাণীয়া ময়ূরী ঘোষ (Mayuri Ghosh) · পিতা: শ্রী দীপু ঘোষ · মাতা: শ্রীমতী পলী ঘোষ (Mr. Dipu Ghosh & Mrs. Poli Ghosh) · ঊষা ঘোষ রোড, খাদিমপুর, বালুরঘাট (Usha Ghosh Road, Khadimpur, Balurghat)
+- **কনের পরিচিতি · Bride:** কল্যাণীয়া ময়ূরী ঘোষ (Mayuri Ghosh) · পিতা: শ্রী দীপু ঘোষ · মাতা: শ্রীমতী পলি ঘোষ (Mr. Dipu Ghosh & Mrs. Poli Ghosh) · ঊষা ঘোষ রোড, খাদিমপুর, বালুরঘাট (Usha Ghosh Road, Khadimpur, Balurghat)
 - Small topor icon above groom, mukut icon above bride.
 
 **Page 1 – right flap (solid ivory panel, thin gold border):** heading **অনুষ্ঠান সূচি / Programme**
