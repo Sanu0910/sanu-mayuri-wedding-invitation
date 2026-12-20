@@ -29,6 +29,11 @@
      <p class="lead">${esc(D.stay || "")}</p>
      <div class="calls">${(D.contacts || []).map(([r, n, p]) => `<a href="tel:${esc(p)}"><span>${esc(r)}<br><b>${esc(n)}</b></span><i>Call</i></a>`).join("")}</div>
      <div class="linkrow">${(D.links || []).map(([l, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} ↗</a>`).join("")}</div>`,
+    `<h2 class="bn-head">আমন্ত্রণ গ্রহণ</h2><p class="caps">RSVP · Will you join us?</p><div class="orn"></div>
+     <p class="lead">Please tell us if you can come, how many of you, your tentative travel dates and any food allergies. It takes 2 minutes.</p>
+     <p class="bn small">আপনি আসছেন কিনা, কতজন, কবে পৌঁছবেন ও খাবারে কোনো অ্যালার্জি আছে কিনা জানান।</p>
+     <div class="rsvp-cta"><button class="btn" type="button" data-rsvp>Fill the RSVP form · ফর্ম পূরণ করুন</button>
+     <p class="en soft">After you send it, you get the link to our WhatsApp group.</p></div>`,
     `<img class="motif bounce" src="assets/motifs/chibi.webp" alt=""><h2 class="script big">Thank you</h2>
      <p class="bn-head" style="font-size:1.5em;color:var(--gold)">ধন্যবাদ</p><div class="orn"></div>
      <p class="en it lg">Your gracious presence is our blessing</p><p class="bn">আপনার উপস্থিতি একান্ত কাম্য</p>

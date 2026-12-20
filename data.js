@@ -1,6 +1,13 @@
 /* Content for the travel pages and music. Edit this file to change details.
    Train lists come from the SaMay site config (Balurghat BLGT schedule). Recheck before the date. */
 window.INVITE = {
+  // RSVP form (rsvp.js). rsvpEndpoint = the Google Apps Script Web app URL (…/exec), see website/rsvp-backend/README.md.
+  // Empty = replies open WhatsApp to rsvpWhatsApp instead. whatsappGroup = the group invite link (https://chat.whatsapp.com/…),
+  // shown only to guests after they send the form.
+  rsvpEndpoint: "https://script.google.com/macros/s/AKfycbx4YHD1Aa9Zhyj0fV1e-u-WAqi8MJCY6SMsvenGixlZ1CIDyepCqExSyddynsM8aDRW/exec",
+  whatsappGroup: "https://chat.whatsapp.com/C50HvdclNia14wrF32hNbL",   // বরপক্ষ (groom side) group + community
+  rsvpWhatsApp: "+919434047573",
+
   // Background music. Set ONE of these:
   //  youtube: the video ID or full link, e.g. "https://www.youtube.com/watch?v=XXXXXXXXXXX"
   //  file:    an mp3 inside the site, e.g. "assets/music/song.mp3"
