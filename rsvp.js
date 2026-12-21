@@ -106,7 +106,17 @@
       </div>
     </div>
   </div>
-  <button class="rsvp-pill" id="rsvpPill" type="button" data-rsvp>RSVP</button>`;
+  <button class="rsvp-pill pulse" id="rsvpPill" type="button" data-rsvp>💌 RSVP</button>
+  <div class="rsvp-nudge" id="rsvpNudge" role="dialog" aria-labelledby="rsvpNudgeT" hidden>
+    <button class="rsvp-nudge-x" type="button" data-later aria-label="Close">✕</button>
+    <p class="bn">আপনি কি আসছেন? অনুগ্রহ করে জানান</p>
+    <p class="en" id="rsvpNudgeT">Will you join us? Please let us know 💌</p>
+    <p class="soft">It takes one minute.</p>
+    <div class="rsvp-nudge-b">
+      <button class="btn" type="button" data-rsvp>RSVP now</button>
+      <button class="btn ghost" type="button" data-later>Later</button>
+    </div>
+  </div>`;
   document.body.insertAdjacentHTML("beforeend", html);
 
   const $ = (s) => document.querySelector(s);
@@ -122,6 +132,7 @@
 
   let lastFocus = null;
   function open() {
+    hideNudge(); try { sessionStorage.setItem(KEY + "-nudged", "1"); } catch (_) {}
     lastFocus = document.activeElement; modal.hidden = false; document.body.classList.add("rsvp-open");
     requestAnimationFrame(() => modal.classList.add("in"));
     setTimeout(() => (form.hidden ? $("#rsvpEdit") : form.elements.name).focus({ preventScroll: true }), 350);
@@ -215,8 +226,9 @@
       : d.attending === "Maybe" ? "Thank you! Please send the form again when your plan is sure." : "We will miss you. Thank you for letting us know. 🙏";
     $("#rsvpJoin").hidden = !GROUP;
     if (GROUP) { $("#rsvpGroup").href = GROUP; $("#rsvpLinkText").textContent = GROUP.replace(/^https?:\/\//, ""); }
-    $("#rsvpPill").textContent = "RSVP ✓";
+    replied();
   }
+  function replied() { const p = $("#rsvpPill"); p.textContent = "RSVP ✓"; p.classList.remove("pulse"); hideNudge(); }
 
   // Prefill from this phone's last reply
   try {
@@ -227,10 +239,30 @@
         if (el instanceof RadioNodeList) [...el].forEach((r) => (r.checked = r.value === v));
         else if (el.type === "checkbox") el.checked = v === "Yes"; else el.value = v;
       });
-      $("#rsvpPill").textContent = "RSVP ✓";
+      replied();
     }
   } catch (_) {}
   sync();
+
+  // Small "Will you join us?" popup: once per visit, about 4 s after the card opens, never after a reply.
+  function hideNudge() { const n = $("#rsvpNudge"); if (n && !n.hidden) { n.classList.remove("in"); setTimeout(() => (n.hidden = true), 300); } }
+  const nudge = $("#rsvpNudge");
+  ["touchstart", "touchend", "wheel"].forEach((t) => nudge.addEventListener(t, (e) => e.stopPropagation(), { passive: true }));
+  nudge.addEventListener("click", (e) => {
+    if (e.target.closest("[data-later]") || e.target.closest("[data-rsvp]")) { hideNudge(); try { sessionStorage.setItem(KEY + "-nudged", "1"); } catch (_) {} }
+  });
+  let nudgeTimer = 0;
+  const seen = () => { try { return !!localStorage.getItem(KEY) || !!sessionStorage.getItem(KEY + "-nudged"); } catch (_) { return false; } };
+  const watch = new MutationObserver(() => {
+    if (!document.body.classList.contains("live") || nudgeTimer || seen()) return;
+    nudgeTimer = setTimeout(() => {
+      if (seen() || !modal.hidden) return;
+      nudge.hidden = false; requestAnimationFrame(() => nudge.classList.add("in"));
+      try { sessionStorage.setItem(KEY + "-nudged", "1"); } catch (_) {}
+    }, 4000);
+  });
+  watch.observe(document.body, { attributes: true, attributeFilter: ["class"] });
+
   const q = new URLSearchParams(location.search);
   if (q.has("rsvp") || location.hash === "#rsvp") setTimeout(open, 600);
 })();
